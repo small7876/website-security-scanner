@@ -4,7 +4,7 @@ url = input("Enter website URL: ").strip()
 if not url.startswith(("http://", "https://")):
     url = "https://" + url
 print("HTTPS:", "OK" if url.startswith("https://") else "Not Ok")
-response = requests.get(url)
+response = requests.get(url, timeout=5)
 print("Status Code:", response.status_code)
 headers = response.headers
 
