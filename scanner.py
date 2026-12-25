@@ -20,3 +20,12 @@ for c in checks:
         print(c, ": OK")
     else:
         print(c, ": Not Ok")
+
+with open("report.txt", "w") as f:
+    f.write(f"URL: {url}\n")
+    f.write(f"HTTPS: {'OK' if url.startswith('https://') else 'Not Ok'}\n")
+    f.write(f"Status Code: {response.status_code}\n")
+    for c in checks:
+        f.write(f"{c}: {'OK' if c in headers else 'Not Ok'}\n")
+
+print("Report saved to report.txt")
