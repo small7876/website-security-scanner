@@ -52,3 +52,4 @@ Content-Security-Policy : Not Ok
 Score: 1/6
 Report saved to report.txt
 ```
+- server , cookies and final URL check
