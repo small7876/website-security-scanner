@@ -1,8 +1,0 @@
-https://example.com
-status: 200
-Strict-Transport-Security: Not Ok
-X-Frame-Options: Not Ok
-X-XSS-Protection: Not Ok
-X-Content-Type-Options: Not Ok
-Content-Security-Policy: Not Ok
-score: 0/5
