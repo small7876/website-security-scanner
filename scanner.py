@@ -7,6 +7,9 @@ print("HTTPS:", "OK" if url.startswith("https://") else "Not Ok")
 response = requests.get(url, timeout=5)
 print("Status Code:", response.status_code)
 headers = response.headers
+print("Server:", headers.get("Server", "Not Found"))
+print("Cookies:", len(response.cookies))
+print("Final URL:", response.url)
 
 checks = [
     "Strict-Transport-Security",
