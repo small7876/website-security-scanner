@@ -1,6 +1,8 @@
 import requests
 
-url = input("Enter website URL: ")
+url = input("Enter website URL: ").strip()
+if not url.startswith(("http://", "https://")):
+    url = "https://" + url
 print("HTTPS:", "OK" if url.startswith("https://") else "Not Ok")
 response = requests.get(url)
 print("Status Code:", response.status_code)
@@ -15,11 +17,15 @@ checks = [
     "Permissions-Policy",
 ]
 
+score = 0
 for c in checks:
     if c in headers:
+        score += 1
         print(c, ": OK")
     else:
         print(c, ": Not Ok")
+
+print(f"Score: {score}/{len(checks)}")
 
 with open("report.txt", "w") as f:
     f.write(f"URL: {url}\n")
@@ -27,5 +33,6 @@ with open("report.txt", "w") as f:
     f.write(f"Status Code: {response.status_code}\n")
     for c in checks:
         f.write(f"{c}: {'OK' if c in headers else 'Not Ok'}\n")
+    f.write(f"Score: {score}/{len(checks)}\n")
 
 print("Report saved to report.txt")
