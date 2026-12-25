@@ -1,6 +1,7 @@
 import requests
 
 url = input("Enter website URL: ")
+print("HTTPS:", "OK" if url.startswith("https://") else "Not Ok")
 response = requests.get(url)
 print("Status Code:", response.status_code)
 headers = response.headers
