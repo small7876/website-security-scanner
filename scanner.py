@@ -1,19 +1,38 @@
 import requests
-url = input("website URL: ")
-if not url.startswith("http"):
+
+url = input("Enter website URL: ").strip()
+if not url.startswith(("http://", "https://")):
     url = "https://" + url
-r = requests.get(url)
-print("status", r.status_code)
-print(r.headers)
-checks =["Strict-Transport-Security", "X-Frame-Options", "X-XSS-Protection", "X-Content-Type-Options", "Content-Security-Policy"]
+print("HTTPS:", "OK" if url.startswith("https://") else "Not Ok")
+response = requests.get(url)
+print("Status Code:", response.status_code)
+headers = response.headers
+
+checks = [
+    "Strict-Transport-Security",
+    "Content-Security-Policy",
+    "X-Frame-Options",
+    "X-Content-Type-Options",
+    "Referrer-Policy",
+    "Permissions-Policy",
+]
+
+score = 0
 for c in checks:
-    print(c, "Ok" if c in r.headers else "Not Ok")
-print("HTTPS" if url.startswith("https://") else "NOT OK")
-score = sum(1 for c in checks if c in r.headers)
-print("score", score, "/5", len(checks))
+    if c in headers:
+        score += 1
+        print(c, ": OK")
+    else:
+        print(c, ": Not Ok")
+
+print(f"Score: {score}/{len(checks)}")
+
 with open("report.txt", "w") as f:
-    f.write(url)
-    f.write("\nstatus: " + str(r.status_code))
+    f.write(f"URL: {url}\n")
+    f.write(f"HTTPS: {'OK' if url.startswith('https://') else 'Not Ok'}\n")
+    f.write(f"Status Code: {response.status_code}\n")
     for c in checks:
-        f.write("\n" + c + ": " + ("Ok" if c in r.headers else "Not Ok"))
-    f.write("\nscore: " + str(score) + "/" + str(len(checks)))
+        f.write(f"{c}: {'OK' if c in headers else 'Not Ok'}\n")
+    f.write(f"Score: {score}/{len(checks)}\n")
+
+print("Report saved to report.txt")
