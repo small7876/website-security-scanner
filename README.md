@@ -2,8 +2,18 @@
 
 A simple Python tool to check website security headers.
 
+## Features
+
+- Automatically adds `https://` if you enter a URL without `http://` or `https://`
+- Checks whether the website uses HTTPS
+- Shows the status code of the website
+- Checks 6 security headers and reports each as `OK` or `Not Ok`
+- Gives a security score out of 6, for example `Score: 4/6`
+- Saves the full result, including the score, to `report.txt`
+
 ## What it checks
 
+- HTTPS
 - Status code of the website
 - Strict-Transport-Security
 - Content-Security-Policy
@@ -31,11 +41,14 @@ pip install requests
 python scanner.py
 ```
 
-Then enter the website URL when prompted, for example:
+Then enter the website URL when prompted. You can enter it with or without `https://`, for example:
 
 ```text
-Enter website URL: https://example.com
+Enter website URL: example.com
+HTTPS: OK
 Status Code: 200
 Strict-Transport-Security : OK
 Content-Security-Policy : Not Ok
+Score: 1/6
+Report saved to report.txt
 ```
